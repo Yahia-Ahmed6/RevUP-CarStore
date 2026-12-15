@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.NewSaleController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+    <Label fx:id="stepLabel" styleClass="section-title"/>
+
+    <!-- Step 1 -->
+    <VBox fx:id="customerPane" spacing="12" VBox.vgrow="ALWAYS">
+        <TableView fx:id="customerTable" VBox.vgrow="ALWAYS" minHeight="240">
+            <columns>
+                <TableColumn fx:id="cId" text="ID" maxWidth="80"/>
+                <TableColumn fx:id="cName" text="Name"/>
+                <TableColumn fx:id="cPhone" text="Phone"/>
+                <TableColumn fx:id="cCategory" text="Category"/>
+                <TableColumn fx:id="cTotal" text="Total Purchases"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Step 2 -->
+    <VBox fx:id="vehiclePane" spacing="12" VBox.vgrow="ALWAYS">
+        <TableView fx:id="vehicleTable" VBox.vgrow="ALWAYS" minHeight="240">
+            <columns>
+                <TableColumn fx:id="vId" text="ID" maxWidth="80"/>
+                <TableColumn fx:id="vType" text="Type"/>
+                <TableColumn fx:id="vName" text="Vehicle"/>
+                <TableColumn fx:id="vColor" text="Color"/>
+                <TableColumn fx:id="vPrice" text="Price"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Step 3 -->
+    <VBox fx:id="reviewPane" spacing="16" VBox.vgrow="ALWAYS">
+        <GridPane styleClass="card" hgap="40" vgap="14" maxWidth="720">
+            <padding><Insets top="26" right="32" bottom="26" left="32"/></padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="230"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Customer" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label fx:id="rCustomer" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Customer Category" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label fx:id="rCategory" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Vehicle" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label fx:id="rVehicle" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Sales Employee" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Label fx:id="rEmployee" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Original Price" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <Label fx:id="rOriginal" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <Label text="Discount Rate (estimate)" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <Label fx:id="rRate" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            <Label text="Discount (estimate)" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <Label fx:id="rDiscount" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            <Label text="Final Price (estimate)" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <Label fx:id="rFinal" styleClass="receipt-total" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        </GridPane>
+        <Label text="This is an estimate. The final amounts are calculated and saved by the system when you confirm." styleClass="muted" wrapText="true"/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button fx:id="backButton" text="Back" onAction="#handleBack"/>
+        <Button fx:id="nextButton" text="Next" styleClass="primary-button" onAction="#handleNext"/>
+        <Button fx:id="confirmButton" text="Confirm Sale" styleClass="primary-button" onAction="#handleConfirm"/>
+    </HBox>
+</VBox>

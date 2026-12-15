@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.ReportsController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Refresh" onAction="#handleRefresh"/>
+    </HBox>
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Inventory">
+            <TableView fx:id="inventoryTable"/>
+        </Tab>
+        <Tab text="Sales">
+            <TableView fx:id="salesTable"/>
+        </Tab>
+        <Tab text="Revenue">
+            <VBox>
+                <padding><Insets top="6" right="0" bottom="0" left="0"/></padding>
+                <HBox fx:id="revenueBox" spacing="20"/>
+            </VBox>
+        </Tab>
+        <Tab text="Top Customers">
+            <TableView fx:id="topCustomersTable"/>
+        </Tab>
+    </TabPane>
+</VBox>

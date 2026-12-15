@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.VehiclesController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+
+    <!-- search / filter panel -->
+    <GridPane styleClass="card" hgap="18" vgap="8">
+        <padding><Insets top="18" right="22" bottom="20" left="22"/></padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="BRAND" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="MODEL" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="VEHICLE TYPE" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label text="COLOR" styleClass="form-label" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="AVAILABILITY" styleClass="form-label" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+        <TextField fx:id="brandField" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="modelField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="typeBox" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="colorField" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="availabilityBox" maxWidth="Infinity" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+
+        <Label text="MIN PRICE" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label text="MAX PRICE" styleClass="form-label" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="MIN YEAR" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Label text="MAX YEAR" styleClass="form-label" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <TextField fx:id="minPriceField" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="maxPriceField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <TextField fx:id="minYearField" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <TextField fx:id="maxYearField" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="4" GridPane.rowIndex="3">
+            <Button text="Search" styleClass="primary-button" onAction="#handleSearch"/>
+            <Button text="Clear Filters" onAction="#handleClear"/>
+        </HBox>
+    </GridPane>
+
+    <!-- action bar -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="resultLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Details" onAction="#handleDetails"/>
+        <HBox fx:id="managerActions" spacing="12">
+            <Button text="Add Vehicle" styleClass="primary-button" onAction="#handleAdd"/>
+            <Button fx:id="editButton" text="Edit" onAction="#handleEdit"/>
+            <Button fx:id="deleteButton" text="Delete" styleClass="danger-button" onAction="#handleDelete"/>
+        </HBox>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="240">
+        <columns>
+            <TableColumn fx:id="colImage" text="Photo" minWidth="110" maxWidth="110"/>
+            <TableColumn fx:id="colId" text="ID" maxWidth="80"/>
+            <TableColumn fx:id="colType" text="Type"/>
+            <TableColumn fx:id="colBrand" text="Brand"/>
+            <TableColumn fx:id="colModel" text="Model"/>
+            <TableColumn fx:id="colYear" text="Year" maxWidth="100"/>
+            <TableColumn fx:id="colPrice" text="Price"/>
+            <TableColumn fx:id="colColor" text="Color"/>
+            <TableColumn fx:id="colStatus" text="Availability"/>
+        </columns>
+    </TableView>
+</VBox>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<BorderPane styleClass="shell-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.ShellController">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="260" minWidth="260" spacing="6">
+            <padding><Insets top="24" right="18" bottom="22" left="18"/></padding>
+
+            <!-- official logo replaces the old text title -->
+            <StackPane styleClass="sidebar-logo-box">
+                <ImageView fitWidth="206" preserveRatio="true" smooth="true">
+                    <image><Image url="@../images/logo.jpeg"/></image>
+                </ImageView>
+            </StackPane>
+            <Region prefHeight="20"/>
+
+            <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-button" maxWidth="Infinity" onAction="#goDashboard"/>
+            <Button fx:id="navVehicles" text="Vehicles" styleClass="nav-button" maxWidth="Infinity" onAction="#goVehicles"/>
+            <Button fx:id="navCustomers" text="Customers" styleClass="nav-button" maxWidth="Infinity" onAction="#goCustomers"/>
+            <Button fx:id="navSales" text="Sales" styleClass="nav-button" maxWidth="Infinity" onAction="#goSales"/>
+            <Button fx:id="navNewSale" text="New Sale" styleClass="nav-button" maxWidth="Infinity" onAction="#goNewSale"/>
+            <Button fx:id="navUsers" text="User Management" styleClass="nav-button" maxWidth="Infinity" onAction="#goUsers"/>
+            <Button fx:id="navReports" text="Reports" styleClass="nav-button" maxWidth="Infinity" onAction="#goReports"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Region styleClass="sidebar-divider"/>
+            <Region prefHeight="6"/>
+            <Button fx:id="navProfile" text="Profile / Account" styleClass="nav-button" maxWidth="Infinity" onAction="#goProfile"/>
+            <Button text="Logout" styleClass="nav-button" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12" minHeight="78">
+            <padding><Insets top="16" right="32" bottom="16" left="32"/></padding>
+            <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="3">
+                <Label fx:id="userNameLabel" styleClass="user-name"/>
+                <Label fx:id="userRoleLabel" styleClass="role-badge"/>
+            </VBox>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="content" styleClass="content-area"/>
+    </center>
+</BorderPane>

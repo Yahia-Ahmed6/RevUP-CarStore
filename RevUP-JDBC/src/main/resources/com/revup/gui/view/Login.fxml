@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<!-- Split screen: car photo on the left, the form card on the right (colours: .auth-root in main.css) -->
+<GridPane styleClass="auth-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.LoginController">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="50"/>
+        <ColumnConstraints percentWidth="50"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS" percentHeight="100"/>
+    </rowConstraints>
+
+    <!-- ============ LEFT: photo ============ -->
+    <StackPane fx:id="photoPane" styleClass="auth-photo" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <ImageView fx:id="photoImage" smooth="true" managed="false" mouseTransparent="true"/>
+        <Region styleClass="auth-photo-overlay"/>
+        <BorderPane>
+            <padding><Insets top="40" right="48" bottom="48" left="48"/></padding>
+            <top>
+                <Label text="CARSTORE" styleClass="auth-brand" BorderPane.alignment="TOP_LEFT"/>
+            </top>
+            <bottom>
+                <VBox spacing="10" alignment="BOTTOM_LEFT" BorderPane.alignment="BOTTOM_LEFT">
+                    <Label text="REVUP  &#183;  VEHICLE SALES MANAGEMENT" styleClass="auth-photo-caption"/>
+                    <Label text="Welcome to the Showroom" styleClass="auth-photo-title" wrapText="true"/>
+                    <Label text="Manage cars, bikes and motorbikes, customers and sales from one place." styleClass="auth-photo-text" wrapText="true"/>
+                </VBox>
+            </bottom>
+        </BorderPane>
+    </StackPane>
+
+    <!-- ============ RIGHT: form ============ -->
+    <StackPane styleClass="auth-form-side" GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <VBox styleClass="auth-card" spacing="16" minWidth="400" maxWidth="450" maxHeight="-Infinity" alignment="TOP_LEFT">
+            <padding><Insets top="32" right="34" bottom="32" left="34"/></padding>
+
+            <!-- logo badge + heading -->
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <ImageView fx:id="logoImage" fitWidth="60" fitHeight="60" preserveRatio="false" smooth="true">
+                    <image><Image url="@../images/logo.jpeg"/></image>
+                </ImageView>
+                <Label fx:id="logoText" text="REVUP" styleClass="logo-text" visible="false" managed="false"/>
+                <VBox spacing="3">
+                    <Label fx:id="titleLabel" text="Welcome back" styleClass="auth-title"/>
+                    <Label fx:id="subtitleLabel" text="Vehicle Sales Management" styleClass="muted" wrapText="true"/>
+                </VBox>
+            </HBox>
+
+            <!-- 1) normal login -->
+            <VBox fx:id="loginPane" spacing="8">
+                <Label text="USERNAME" styleClass="form-label"/>
+                <TextField fx:id="usernameField" promptText="Enter your username"/>
+                <Region prefHeight="4"/>
+                <Label text="PASSWORD" styleClass="form-label"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#handleLogin"/>
+                <Label fx:id="loginError" styleClass="error-label" wrapText="true"/>
+                <HBox spacing="12">
+                    <Button fx:id="loginButton" text="Login" styleClass="primary-button" maxWidth="Infinity" prefHeight="46" HBox.hgrow="ALWAYS" onAction="#handleLogin"/>
+                    <Button text="Exit" prefHeight="46" prefWidth="110" onAction="#handleExit"/>
+                </HBox>
+            </VBox>
+
+            <!-- 2) first Manager setup (only when there are no users) -->
+            <VBox fx:id="setupPane" spacing="8" visible="false" managed="false">
+                <VBox styleClass="auth-section" spacing="4">
+                    <Label text="FIRST-TIME SETUP" styleClass="auth-section-title"/>
+                    <Label text="No account exists yet. This first account will be the Manager." styleClass="muted" wrapText="true"/>
+                </VBox>
+                <Label text="FULL NAME" styleClass="form-label"/>
+                <TextField fx:id="setupFullName" promptText="e.g. Tarek Mansour"/>
+                <Label text="USERNAME" styleClass="form-label"/>
+                <TextField fx:id="setupUsername" promptText="Choose a username"/>
+                <HBox spacing="12">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="PASSWORD" styleClass="form-label"/>
+                        <PasswordField fx:id="setupPassword" promptText="8 to 72 characters"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="CONFIRM PASSWORD" styleClass="form-label"/>
+                        <PasswordField fx:id="setupConfirm" promptText="Repeat password"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="setupError" styleClass="error-label" wrapText="true"/>
+                <HBox spacing="12">
+                    <Button fx:id="createButton" text="Create Manager Account" styleClass="primary-button" maxWidth="Infinity" prefHeight="46" HBox.hgrow="ALWAYS" onAction="#handleCreateManager"/>
+                    <Button text="Exit" prefHeight="46" prefWidth="110" onAction="#handleExit"/>
+                </HBox>
+            </VBox>
+
+            <!-- 3) database problem -->
+            <VBox fx:id="dbErrorPane" spacing="14" visible="false" managed="false">
+                <Label fx:id="dbErrorLabel" styleClass="error-label" wrapText="true"/>
+                <Label text="Check that PostgreSQL is running and the DB_PASSWORD environment variable is set." styleClass="muted" wrapText="true"/>
+                <HBox spacing="12">
+                    <Button text="Retry" styleClass="primary-button" maxWidth="Infinity" prefHeight="46" HBox.hgrow="ALWAYS" onAction="#handleRetry"/>
+                    <Button text="Exit" prefHeight="46" prefWidth="110" onAction="#handleExit"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </StackPane>
+</GridPane>

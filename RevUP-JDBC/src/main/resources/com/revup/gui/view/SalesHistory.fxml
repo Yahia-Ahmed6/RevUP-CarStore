@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.SalesHistoryController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="countLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh" onAction="#handleRefresh"/>
+        <Button text="View Details" styleClass="primary-button" onAction="#handleDetails"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="240">
+        <columns>
+            <TableColumn fx:id="colId" text="Sale ID" maxWidth="100"/>
+            <TableColumn fx:id="colDate" text="Sale Date"/>
+            <TableColumn fx:id="colCustomer" text="Customer"/>
+            <TableColumn fx:id="colVehicle" text="Vehicle"/>
+            <TableColumn fx:id="colEmployee" text="Employee"/>
+            <TableColumn fx:id="colOriginal" text="Original Price"/>
+            <TableColumn fx:id="colDiscount" text="Discount"/>
+            <TableColumn fx:id="colFinal" text="Final Price"/>
+        </columns>
+    </TableView>
+</VBox>

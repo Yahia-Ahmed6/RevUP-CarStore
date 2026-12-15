@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.UsersController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="countLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Register User" styleClass="primary-button" onAction="#handleRegister"/>
+        <Button fx:id="editButton" text="Edit Name" onAction="#handleEditName"/>
+        <Button fx:id="deleteButton" text="Delete" styleClass="danger-button" onAction="#handleDelete"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="240">
+        <columns>
+            <TableColumn fx:id="colId" text="User ID" maxWidth="110"/>
+            <TableColumn fx:id="colUsername" text="Username"/>
+            <TableColumn fx:id="colFullName" text="Full Name"/>
+            <TableColumn fx:id="colRole" text="Role"/>
+        </columns>
+    </TableView>
+</VBox>

@@ -1,0 +1,583 @@
+/* =====================================================================
+   RevUP CarStore - Design system  (Obsidian Dark / Crimson Luxury)
+   One stylesheet, used by every screen AND every dialog.
+
+   Sections:  1 Tokens   2 Base & typography   3 Intro / Login
+              4 Buttons  5 Inputs              6 Shell (sidebar, top bar)
+              7 Cards    8 Tables              9 Tabs   10 Scroll bars
+              11 Custom modal dialogs
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. TOKENS  (colours defined once, reused everywhere with -rv-xxx)
+   --------------------------------------------------------------------- */
+.root {
+    -rv-bg:            #0A0A0C;
+    -rv-surface:       #151519;
+    -rv-card:          #1C1C22;
+    -rv-raised:        #25252D;
+    -rv-raised-hover:  #2F2F39;
+    -rv-border:        #2A2A31;
+    -rv-crimson:       #D4162B;
+    -rv-crimson-hover: #E5283C;
+    -rv-crimson-press: #A81122;
+    -rv-text:          #F5F5F5;
+    -rv-text-soft:     #D2D2D8;
+    -rv-muted:         #A5A5AE;
+    -rv-faint:         #6E6E78;
+    -rv-danger-text:   #FF6B7A;
+    -rv-green:         #4ADE80;
+    -rv-amber:         #F5B942;
+
+    /* map the tokens onto JavaFX's own look-up colours */
+    -fx-base:                  #1C1C22;
+    -fx-background:            #0A0A0C;
+    -fx-control-inner-background: #151519;
+    -fx-accent:                #D4162B;
+    -fx-focus-color:           #D4162B;
+    -fx-faint-focus-color:     transparent;
+
+    /* base font + page background */
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-background-color: -rv-bg;
+}
+
+/* ---------------------------------------------------------------------
+   2. BASE & TYPOGRAPHY
+      Scale:  page title 28 | section 20 | body 15 | label 13 | caption 12
+   --------------------------------------------------------------------- */
+.label            { -fx-text-fill: -rv-text; }
+.muted            { -fx-text-fill: -rv-muted; }
+.page-title       { -fx-font-size: 28px; -fx-font-weight: bold; }
+.section-title    { -fx-font-size: 20px; -fx-font-weight: bold; }
+.form-label       { -fx-text-fill: -rv-muted; -fx-font-size: 13px; -fx-font-weight: bold; }
+.error-label      { -fx-text-fill: -rv-danger-text; -fx-font-size: 14px; }
+.role-badge       { -fx-text-fill: -rv-crimson; -fx-font-size: 12px; -fx-font-weight: bold; }
+.user-name        { -fx-font-size: 16px; -fx-font-weight: bold; }
+.status-available { -fx-text-fill: -rv-green; -fx-font-weight: bold; }
+.status-sold      { -fx-text-fill: -rv-muted; }
+.receipt-total    { -fx-text-fill: -rv-crimson; -fx-font-size: 24px; -fx-font-weight: bold; }
+
+/* ---------------------------------------------------------------------
+   3. INTRO / LOGIN
+   --------------------------------------------------------------------- */
+.intro-root { -fx-background-color: #000000; }
+
+/* ---- split-screen login / setup (photo left, light form card right).
+        The right side uses its own colours (-auth-*), so it can be re-themed in one place. ---- */
+.auth-root {
+    -auth-bg:      #F3F3F6;
+    -auth-card:    #FFFFFF;
+    -auth-text:    #15151A;
+    -auth-muted:   #6B6B76;
+    -auth-border:  #DCDCE3;
+    -auth-section: #F5F5F8;
+    -fx-background-color: -auth-bg;
+}
+.auth-photo {
+    -fx-background-color: #0A0A0C;
+}
+.auth-photo-overlay {
+    -fx-background-color: linear-gradient(to bottom, rgba(10, 10, 12, 0.45) 0%, rgba(10, 10, 12, 0.10) 38%, rgba(10, 10, 12, 0.92) 100%);
+}
+.auth-brand         { -fx-text-fill: -rv-crimson; -fx-font-size: 22px; -fx-font-weight: bold; }
+.auth-photo-caption { -fx-text-fill: #E8E8EC; -fx-font-size: 12px; -fx-font-weight: bold; }
+.auth-photo-title   { -fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold; }
+.auth-photo-text    { -fx-text-fill: #C9C9D1; -fx-font-size: 14px; }
+
+.auth-form-side { -fx-background-color: -auth-bg; }
+.auth-card {
+    -fx-background-color: -auth-card;
+    -fx-background-radius: 18;
+    -fx-border-color: -auth-border;
+    -fx-border-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(20, 20, 30, 0.12), 36, 0.1, 0, 10);
+}
+.auth-title         { -fx-text-fill: -auth-text; -fx-font-size: 24px; -fx-font-weight: bold; }
+.auth-section       { -fx-background-color: -auth-section; -fx-background-radius: 12; -fx-border-color: -auth-border; -fx-border-radius: 12; -fx-padding: 12 14 12 14; }
+.auth-section-title { -fx-text-fill: -rv-crimson; -fx-font-size: 12px; -fx-font-weight: bold; }
+.auth-card .label       { -fx-text-fill: -auth-text; }
+.auth-card .muted       { -fx-text-fill: -auth-muted; }
+.auth-card .form-label  { -fx-text-fill: -auth-muted; -fx-font-size: 12px; -fx-font-weight: bold; }
+.auth-card .error-label { -fx-text-fill: #C4122A; -fx-font-size: 13px; }
+.auth-card .text-field,
+.auth-card .password-field {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -auth-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -auth-text;
+    -fx-prompt-text-fill: #9A9AA5;
+    -fx-font-size: 14px;
+    -fx-padding: 12 14 12 14;
+}
+.auth-card .text-field:focused,
+.auth-card .password-field:focused { -fx-border-color: -rv-crimson; }
+.auth-card .button               { -fx-background-color: white; -fx-border-color: -auth-border; -fx-text-fill: -auth-text; }
+.auth-card .button:hover         { -fx-background-color: #F0F0F4; }
+.auth-card .primary-button       { -fx-background-color: -rv-crimson; -fx-border-color: transparent; -fx-text-fill: white; }
+.auth-card .primary-button:hover { -fx-background-color: -rv-crimson-hover; }
+.auth-card .primary-button:pressed { -fx-background-color: -rv-crimson-press; }
+.logo-text { -fx-font-size: 34px; -fx-font-weight: bold; }
+
+/* ---- dashboard hero banner (photo + dark gradient + welcome text) ---- */
+.hero-banner {
+    -fx-background-color: #0A0A0C;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 16;
+}
+.hero-overlay {
+    -fx-background-color: linear-gradient(to right, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.70) 45%, rgba(10, 10, 12, 0.15) 100%);
+}
+.hero-caption { -fx-text-fill: -rv-crimson; -fx-font-size: 12px; -fx-font-weight: bold; }
+.hero-title   { -fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold; }
+.hero-text    { -fx-text-fill: #D2D2D8; -fx-font-size: 14px; }
+
+/* ---------------------------------------------------------------------
+   4. BUTTONS   (generic first, specific variants after, so they win)
+   --------------------------------------------------------------------- */
+.button {
+    -fx-background-color: -rv-raised;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -rv-text;
+    -fx-font-size: 15px;
+    -fx-padding: 10 22 10 22;
+    -fx-cursor: hand;
+}
+.button:hover    { -fx-background-color: -rv-raised-hover; }
+.button:pressed  { -fx-background-color: -rv-card; }
+.button:focused  { -fx-border-color: rgba(212, 22, 43, 0.75); }
+.button:disabled { -fx-opacity: 0.4; }
+
+.primary-button {
+    -fx-background-color: -rv-crimson;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+.primary-button:hover   { -fx-background-color: -rv-crimson-hover; }
+.primary-button:pressed { -fx-background-color: -rv-crimson-press; }
+.primary-button:focused { -fx-border-color: rgba(255, 255, 255, 0.45); }
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -rv-danger-text;
+    -fx-border-color: -rv-crimson;
+}
+.danger-button:hover   { -fx-background-color: rgba(212, 22, 43, 0.20); }
+.danger-button:pressed { -fx-background-color: rgba(212, 22, 43, 0.35); }
+
+/* ---------------------------------------------------------------------
+   5. INPUTS
+   --------------------------------------------------------------------- */
+.text-field,
+.password-field,
+.combo-box-base {
+    -fx-background-color: -rv-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -rv-text;
+    -fx-prompt-text-fill: -rv-faint;
+    -fx-font-size: 15px;
+}
+.text-field, .password-field { -fx-padding: 10 14 10 14; }
+.combo-box-base              { -fx-padding: 3 6 3 6; }
+
+.text-field:hover, .password-field:hover, .combo-box-base:hover { -fx-border-color: #3A3A44; }
+.text-field:focused, .password-field:focused, .combo-box-base:focused { -fx-border-color: -rv-crimson; }
+.text-field:disabled, .password-field:disabled, .combo-box-base:disabled { -fx-opacity: 0.45; }
+
+.combo-box .list-cell       { -fx-background-color: transparent; -fx-text-fill: -rv-text; -fx-font-size: 15px; }
+.combo-box .arrow-button    { -fx-background-color: transparent; }
+.combo-box .arrow           { -fx-background-color: -rv-muted; }
+.combo-box-base > .text-field { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 6 8 6 8; }
+
+.combo-box-popup .list-view {
+    -fx-background-color: -rv-card;
+    -fx-background-insets: 0;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+.combo-box-popup .list-cell {
+    -fx-background-color: -rv-card;
+    -fx-text-fill: -rv-text;
+    -fx-font-size: 15px;
+    -fx-padding: 9 14 9 14;
+}
+.combo-box-popup .list-cell:hover           { -fx-background-color: -rv-raised-hover; }
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: -rv-crimson; -fx-text-fill: white; }
+
+.check-box { -fx-text-fill: -rv-text; -fx-font-size: 15px; }
+.check-box .box {
+    -fx-background-color: -rv-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 5;
+}
+.check-box:hover .box          { -fx-border-color: #3A3A44; }
+.check-box:focused .box        { -fx-border-color: -rv-crimson; }
+.check-box:selected .box       { -fx-background-color: -rv-crimson; -fx-border-color: -rv-crimson; }
+.check-box:selected .mark      { -fx-background-color: white; }
+
+/* ---------------------------------------------------------------------
+   6. SHELL  (sidebar, top bar, content area)
+   --------------------------------------------------------------------- */
+.shell-root   { -fx-background-color: -rv-bg; }
+.content-area { -fx-background-color: -rv-bg; }
+
+.sidebar {
+    -fx-background-color: -rv-surface;
+    -fx-border-color: transparent -rv-border transparent transparent;
+}
+.sidebar-logo-box {
+    -fx-background-color: -rv-bg;
+    -fx-background-radius: 14;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 14;
+    -fx-padding: 5;
+}
+.sidebar-divider { -fx-background-color: -rv-border; -fx-pref-height: 1; -fx-min-height: 1; -fx-max-height: 1; }
+
+.top-bar {
+    -fx-background-color: -rv-bg;
+    -fx-border-color: transparent transparent -rv-border transparent;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-text-fill: -rv-muted;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-size: 15px;
+    -fx-padding: 13 18 13 18;
+    -fx-cursor: hand;
+}
+.nav-button:hover   { -fx-background-color: -rv-card; -fx-text-fill: -rv-text; }
+.nav-button:pressed { -fx-background-color: -rv-raised; }
+.nav-button:focused { -fx-border-color: transparent; -fx-background-color: -rv-card; -fx-text-fill: -rv-text; }
+
+/* active page: filled crimson pill with a soft glow */
+.nav-active,
+.nav-active:hover,
+.nav-active:focused {
+    -fx-background-color: -rv-crimson;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(212, 22, 43, 0.45), 16, 0.1, 0, 4);
+}
+.nav-active:pressed { -fx-background-color: -rv-crimson-press; }
+
+/* ---------------------------------------------------------------------
+   7. CARDS
+   --------------------------------------------------------------------- */
+.card {
+    -fx-background-color: linear-gradient(to bottom right, #1F1F26, #18181D);
+    -fx-background-radius: 16;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 16;
+    -fx-padding: 18 22 18 22;
+}
+.card-title { -fx-text-fill: -rv-muted; -fx-font-size: 13px; -fx-font-weight: bold; }
+.card-value { -fx-text-fill: -rv-text;  -fx-font-size: 30px; -fx-font-weight: bold; }
+
+/* ---------------------------------------------------------------------
+   8. TABLES
+   --------------------------------------------------------------------- */
+.table-view {
+    -fx-background-color: -rv-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 14;
+    -fx-control-inner-background: -rv-surface;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 1;
+}
+.table-view .column-header-background {
+    -fx-background-color: -rv-card;
+    -fx-background-radius: 14 14 0 0;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -rv-card;
+    -fx-size: 48;
+    -fx-border-color: transparent transparent -rv-border transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -rv-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: -rv-surface;
+    -fx-cell-size: 46;
+    -fx-border-color: transparent;
+}
+.table-row-cell:odd      { -fx-background-color: #18181D; }
+.table-row-cell:hover    { -fx-background-color: #23232B; }
+.table-row-cell:selected { -fx-background-color: rgba(212, 22, 43, 0.40); }
+.table-cell {
+    -fx-text-fill: -rv-text;
+    -fx-font-size: 15px;
+    -fx-padding: 0 14 0 14;
+    -fx-alignment: CENTER-LEFT;
+}
+.table-row-cell:selected .table-cell { -fx-text-fill: white; }
+.table-view .placeholder .label      { -fx-text-fill: -rv-muted; -fx-font-size: 16px; }
+
+/* ---------------------------------------------------------------------
+   9. TABS  (Reports)
+   --------------------------------------------------------------------- */
+.tab-pane > .tab-header-area { -fx-padding: 0 0 10 0; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+.tab-pane .tab {
+    -fx-background-color: -rv-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+    -fx-padding: 8 24 8 24;
+}
+.tab-pane .tab:hover    { -fx-background-color: -rv-card; }
+.tab-pane .tab:selected { -fx-background-color: -rv-crimson; -fx-border-color: transparent; }
+.tab-pane .tab .tab-label           { -fx-text-fill: -rv-muted; -fx-font-size: 15px; -fx-font-weight: bold; }
+.tab-pane .tab:selected .tab-label  { -fx-text-fill: white; }
+.tab-pane > .tab-content-area       { -fx-background-color: transparent; }
+
+/* ---------------------------------------------------------------------
+   10. SCROLL BARS
+   --------------------------------------------------------------------- */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -rv-raised-hover; -fx-background-radius: 6; }
+.scroll-bar .thumb:hover { -fx-background-color: #3F3F4B; }
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow  { -fx-padding: 0; -fx-shape: " "; }
+
+/* ---------------------------------------------------------------------
+   11. CUSTOM MODAL DIALOGS  (ModalDialog.java)
+       Dark overlay over the main window + rounded card.
+       Used for: forms, alerts, confirmations, prompts, vehicle details, receipts.
+   --------------------------------------------------------------------- */
+.root.modal-overlay { -fx-background-color: rgba(4, 4, 6, 0.74); }
+
+.modal-card {
+    -fx-background-color: #141417;
+    -fx-background-radius: 12;
+    -fx-border-color: #2A2A30;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+    -fx-spacing: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.80), 50, 0.2, 0, 16);
+}
+.modal-card.modal-error {
+    -fx-border-color: #D4162B #2A2A30 #2A2A30 #2A2A30;
+    -fx-border-width: 3 1 1 1;
+}
+.modal-title    { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
+.modal-headline { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.modal-section  { -fx-text-fill: -rv-muted; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 4 0 0 0; }
+.modal-message  { -fx-text-fill: -rv-text-soft; -fx-font-size: 17px; -fx-wrap-text: true; }
+.modal-body     { -fx-padding: 4 2 4 2; }
+.modal-field-label { -fx-text-fill: #A9A9B3; -fx-font-size: 13px; -fx-font-weight: bold; }
+
+/* close (x) button */
+.modal-close {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-text-fill: -rv-muted;
+    -fx-font-size: 18px;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+.modal-close:hover   { -fx-background-color: #26262C; -fx-text-fill: white; }
+.modal-close:pressed { -fx-background-color: #1E1E24; }
+
+/* round icon in the header of alerts */
+.modal-icon {
+    -fx-min-width: 46px;  -fx-min-height: 46px;
+    -fx-pref-width: 46px; -fx-pref-height: 46px;
+    -fx-max-width: 46px;  -fx-max-height: 46px;
+    -fx-background-radius: 23;
+    -fx-alignment: CENTER;
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.modal-icon-error   { -fx-background-color: #D4162B; -fx-effect: dropshadow(gaussian, rgba(212, 22, 43, 0.55), 18, 0.2, 0, 0); }
+.modal-icon-warning { -fx-background-color: #E69614; }
+.modal-icon-info    { -fx-background-color: #2A8F5B; }
+.modal-icon-success { -fx-background-color: #22AA5A; -fx-effect: dropshadow(gaussian, rgba(34, 170, 90, 0.45), 18, 0.2, 0, 0); }
+.modal-icon-confirm { -fx-background-color: #5C6278; }
+
+/* inputs: dark recessed fields */
+.modal-card .text-field,
+.modal-card .password-field,
+.modal-card .combo-box-base {
+    -fx-background-color: #0D0D10;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #2A2A30;
+    -fx-border-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+.modal-card .text-field,
+.modal-card .password-field { -fx-padding: 12 14 12 14; }
+.modal-card .combo-box-base { -fx-min-height: 46px; }
+.modal-card .text-field:focused,
+.modal-card .password-field:focused,
+.modal-card .combo-box-base:focused { -fx-border-color: -rv-crimson; }
+.modal-card .combo-box .list-cell   { -fx-font-size: 16px; }
+
+/* segmented toggle (vehicle class) */
+.seg-toggle {
+    -fx-background-color: #0D0D10;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #2A2A30;
+    -fx-border-radius: 8;
+    -fx-text-fill: -rv-muted;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 13 0 13 0;
+    -fx-cursor: hand;
+}
+.seg-toggle:hover   { -fx-border-color: #3E3E48; -fx-text-fill: white; }
+.seg-toggle:focused { -fx-border-color: #3E3E48; }
+.seg-toggle:selected,
+.seg-toggle:selected:hover,
+.seg-toggle:selected:focused {
+    -fx-background-color: rgba(212, 22, 43, 0.10);
+    -fx-border-color: -rv-crimson;
+    -fx-text-fill: -rv-crimson;
+    -fx-effect: dropshadow(gaussian, rgba(212, 22, 43, 0.55), 14, 0.15, 0, 0);
+}
+.seg-toggle:disabled          { -fx-opacity: 0.35; }
+.seg-toggle:disabled:selected { -fx-opacity: 1; }
+
+/* validation banner */
+.modal-banner-error {
+    -fx-background-color: rgba(212, 22, 43, 0.14);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(212, 22, 43, 0.60);
+    -fx-border-radius: 8;
+    -fx-padding: 12 16 12 16;
+    -fx-text-fill: #FF8A96;
+    -fx-font-size: 15px;
+    -fx-wrap-text: true;
+}
+
+/* key-value tiles (vehicle details, receipt, customer loyalty) */
+.detail-cell {
+    -fx-background-color: #0D0D10;
+    -fx-background-radius: 8;
+    -fx-border-color: #2A2A30;
+    -fx-border-radius: 8;
+    -fx-padding: 12 16 12 16;
+}
+.detail-key   { -fx-text-fill: #A9A9B3; -fx-font-size: 12px; -fx-font-weight: bold; }
+.detail-value { -fx-text-fill: white; -fx-font-size: 17px; }
+
+.receipt-panel {
+    -fx-background-color: #0D0D10;
+    -fx-background-radius: 10;
+    -fx-border-color: #2A2A30;
+    -fx-border-radius: 10;
+    -fx-padding: 18 22 18 22;
+}
+.receipt-line        { -fx-text-fill: -rv-text-soft; -fx-font-size: 17px; }
+.receipt-line-strong { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+
+/* footer buttons */
+.modal-btn-cancel,
+.modal-btn-primary {
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-font-size: 16px;
+    -fx-padding: 13 30 13 30;
+    -fx-min-width: 120px;
+    -fx-cursor: hand;
+}
+.modal-btn-cancel {
+    -fx-background-color: #1E1E24;
+    -fx-border-color: #2A2A30;
+    -fx-border-radius: 8;
+    -fx-text-fill: #E0E0E6;
+}
+.modal-btn-cancel:hover   { -fx-background-color: #272730; }
+.modal-btn-cancel:pressed { -fx-background-color: #17171C; }
+.modal-btn-primary {
+    -fx-background-color: -rv-crimson;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(212, 22, 43, 0.35), 14, 0.1, 0, 3);
+}
+.modal-btn-primary:hover   { -fx-background-color: -rv-crimson-hover; }
+.modal-btn-primary:pressed { -fx-background-color: -rv-crimson-press; }
+.modal-btn-primary:focused { -fx-border-color: rgba(255, 255, 255, 0.45); }
+
+/* scroll area inside the card (only scrolls on small windows) */
+.modal-scroll,
+.modal-scroll > .viewport {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   Vehicle photos (table thumbnail, details popup, add/edit preview)
+   --------------------------------------------------------------------- */
+.vehicle-image-box {
+    -fx-background-color: -rv-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+}
+.vehicle-image-placeholder { -fx-text-fill: -rv-faint; -fx-font-size: 12px; }
+
+
+/* ---- register dialog: authorization box + segmented role buttons ---- */
+.auth-box {
+    -fx-background-color: -rv-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16 16 16;
+}
+.segment-row { -fx-alignment: CENTER; }
+.segment-button {
+    -fx-background-color: -rv-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -rv-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -rv-muted;
+    -fx-font-size: 15px;
+    -fx-padding: 12 20 12 20;
+    -fx-cursor: hand;
+}
+.segment-button:hover    { -fx-background-color: -rv-raised; }
+.segment-button:selected { -fx-background-color: -rv-crimson; -fx-border-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; }
+
+
+/* ---- whole-page scrolling (dashboard) ---- */
+.page-scroll,
+.page-scroll > .viewport { -fx-background: transparent; -fx-background-color: transparent; }
+.page-scroll { -fx-padding: 0; -fx-border-color: transparent; }

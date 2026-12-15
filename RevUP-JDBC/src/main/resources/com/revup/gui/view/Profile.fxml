@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="22" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.ProfileController">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+    <GridPane styleClass="card" hgap="40" vgap="18" maxWidth="620">
+        <padding><Insets top="28" right="34" bottom="28" left="34"/></padding>
+        <columnConstraints>
+            <ColumnConstraints minWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="User ID" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="idLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Username" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="usernameLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Full Name" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="fullNameLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Role" styleClass="muted" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="roleLabel" styleClass="role-badge" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <HBox>
+        <Button text="Edit Full Name" onAction="#handleEditName"/>
+    </HBox>
+</VBox>

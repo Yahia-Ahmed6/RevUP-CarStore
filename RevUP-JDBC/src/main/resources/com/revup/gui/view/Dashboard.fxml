@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<ScrollPane styleClass="page-scroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.DashboardController">
+  <content>
+  <VBox spacing="24">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+    <!-- hero banner: car photo + welcome text + shortcut buttons -->
+    <StackPane fx:id="heroPane" styleClass="hero-banner" minHeight="230" prefHeight="230" maxHeight="230">
+        <ImageView fx:id="heroImage" smooth="true" preserveRatio="false" managed="false" mouseTransparent="true"/>
+        <Region styleClass="hero-overlay"/>
+        <BorderPane>
+            <padding><Insets top="26" right="30" bottom="26" left="30"/></padding>
+            <left>
+                <VBox spacing="8" alignment="BOTTOM_LEFT" maxWidth="520" BorderPane.alignment="BOTTOM_LEFT">
+                    <Label fx:id="heroCaption" styleClass="hero-caption"/>
+                    <Label fx:id="welcomeLabel" styleClass="hero-title"/>
+                    <Label fx:id="heroText" styleClass="hero-text" wrapText="true"
+                           text="Oversee showroom inventory across Cars, Bikes and Motorbikes, process sales and review dealership performance."/>
+                </VBox>
+            </left>
+            <right>
+                <HBox fx:id="shortcutBox" spacing="12" alignment="BOTTOM_RIGHT" BorderPane.alignment="BOTTOM_RIGHT"/>
+            </right>
+        </BorderPane>
+    </StackPane>
+    <FlowPane fx:id="cardPane" hgap="20" vgap="20"/>
+    <Label text="Recent Sales" styleClass="section-title"/>
+    <TableView fx:id="recentTable" minHeight="380" prefHeight="380">
+        <columns>
+            <TableColumn fx:id="colId" text="Sale ID" maxWidth="110"/>
+            <TableColumn fx:id="colDate" text="Date"/>
+            <TableColumn fx:id="colCustomer" text="Customer"/>
+            <TableColumn fx:id="colVehicle" text="Vehicle"/>
+            <TableColumn fx:id="colFinal" text="Final Price"/>
+        </columns>
+    </TableView>
+  </VBox>
+  </content>
+</ScrollPane>

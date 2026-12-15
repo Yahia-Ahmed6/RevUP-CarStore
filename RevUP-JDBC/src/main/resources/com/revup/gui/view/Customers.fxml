@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<VBox spacing="18" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.revup.gui.controller.CustomersController">
+    <padding><Insets top="24" right="32" bottom="28" left="32"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="countLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox fx:id="managerActions" spacing="12">
+            <Button text="Add Customer" styleClass="primary-button" onAction="#handleAdd"/>
+            <Button fx:id="editButton" text="Edit" onAction="#handleEdit"/>
+            <Button fx:id="deleteButton" text="Delete" styleClass="danger-button" onAction="#handleDelete"/>
+        </HBox>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="240">
+        <columns>
+            <TableColumn fx:id="colId" text="Customer ID" maxWidth="130"/>
+            <TableColumn fx:id="colName" text="Name"/>
+            <TableColumn fx:id="colPhone" text="Phone"/>
+            <TableColumn fx:id="colEmail" text="Email"/>
+            <TableColumn fx:id="colTotal" text="Total Purchases"/>
+            <TableColumn fx:id="colCategory" text="Loyalty Category"/>
+        </columns>
+    </TableView>
+</VBox>
